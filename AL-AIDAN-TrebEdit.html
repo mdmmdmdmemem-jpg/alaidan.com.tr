@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101c32">
+<title>AL-AIDAN | دفتر العيدان</title>
+<style>
+:root{--navy:#101c32;--navy2:#1c3455;--gold:#d8b66d;--bg:#f3f5f8;--card:#fff;--text:#172235;--muted:#718096;--line:#e5eaf0;--green:#13865c;--red:#c44848}
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text)}
+header{background:linear-gradient(130deg,var(--navy),var(--navy2));color:white;padding:18px 16px 24px}
+.top{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border:1px solid var(--gold);border-radius:14px;display:grid;place-items:center;color:var(--gold);font-size:27px;font-weight:bold}
+.brand h1{margin:0;color:var(--gold);font-size:21px;letter-spacing:1px}.brand small{display:block;color:#dbe4ef;margin-top:5px}
+select,button,input{font:inherit}select{padding:9px;border-radius:9px;border:1px solid #d6deea;background:white}
+.hero{max-width:1100px;margin:24px auto 0;text-align:center}.hero h2{font-size:clamp(25px,5vw,38px);margin:0 0 8px;color:white}.hero p{color:#dce5ef;line-height:1.8;margin:0}
+main{max-width:1100px;margin:22px auto;padding:0 14px 35px}
+.tabs{display:flex;gap:8px;overflow:auto;padding:4px 0 13px}.tab{white-space:nowrap;border:1px solid var(--line);background:#fff;color:var(--navy);padding:11px 15px;border-radius:10px;cursor:pointer}.tab.active{background:var(--navy);color:white;border-color:var(--navy)}
+.page{display:none}.page.active{display:block}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:15px}.stat,.panel,.customer{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:16px}.stat span{display:block;color:var(--muted);font-size:13px}.stat strong{display:block;font-size:23px;margin-top:8px;color:var(--navy);overflow-wrap:anywhere}
+.panel{margin-bottom:14px}.panel h3{margin:0 0 14px;color:var(--navy)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:block;font-size:13px;color:var(--muted);margin:0 0 6px}input,select.form,textarea{width:100%;padding:11px;border:1px solid #dbe2eb;border-radius:9px;background:white;color:var(--text);margin-bottom:12px;outline:none}input:focus,select:focus{border-color:var(--gold)}
+.btn{border:0;border-radius:10px;padding:11px 16px;background:var(--gold);color:#172235;font-weight:bold;cursor:pointer}.btn.dark{background:var(--navy);color:white}.btn.light{background:#edf1f6;color:var(--navy)}.btn.danger{background:#fae9e9;color:var(--red)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.list{display:grid;gap:9px}.item{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px;display:flex;align-items:center;justify-content:space-between;gap:12px}.item small{display:block;color:var(--muted);margin-top:5px}.amount{font-weight:bold;white-space:nowrap}.positive{color:var(--green)}.negative{color:var(--red)}
+.empty{text-align:center;color:var(--muted);padding:25px 10px}
+.notice{background:#fff8e8;border:1px solid #f0dba9;color:#785b20;padding:12px;border-radius:10px;font-size:13px;line-height:1.7}
+.search{max-width:320px;margin:0}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.hero{text-align:right}.item{align-items:flex-start}.top{align-items:flex-start}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top">
+  <div class="brand"><div class="logo">ع</div><div><h1>AL-AIDAN</h1><small id="brandSub">دفتر العيدان للحسابات</small></div></div>
+  <select id="language" aria-label="Language"><option value="ar">العربية</option><option value="tr">Türkçe</option><option value="en">English</option></select>
+ </div>
+ <div class="hero"><h2 id="heroTitle">دفتر العيدان</h2><p id="heroDesc">نظام بسيط لإدارة العملاء والديون والدفعات والمصروفات</p></div>
+</header>
+<main>
+ <nav class="tabs">
+  <button class="tab active" data-page="dashboard" id="tabDashboard">الرئيسية</button>
+  <button class="tab" data-page="customers" id="tabCustomers">العملاء</button>
+  <button class="tab" data-page="transactions" id="tabTransactions">الحركات المالية</button>
+  <button class="tab" data-page="reports" id="tabReports">التقارير والنسخ الاحتياطي</button>
+  <button class="tab" data-page="download" id="tabDownload">تحميل التطبيق</button>
+ </nav>
+
+ <section class="page active" id="dashboard">
+  <div class="stats">
+   <div class="stat"><span id="sCustomers">عدد العملاء</span><strong id="customerCount">0</strong></div>
+   <div class="stat"><span id="sDebt">إجمالي الديون</span><strong id="debtTotal">0.00</strong></div>
+   <div class="stat"><span id="sPaid">إجمالي المقبوضات</span><strong id="paidTotal">0.00</strong></div>
+   <div class="stat"><span id="sBalance">الرصيد المتبقي</span><strong id="balanceTotal">0.00</strong></div>
+  </div>
+  <div class="panel"><div class="row"><h3 id="latestTitle">آخر الحركات</h3><button class="btn dark" onclick="showPage('transactions')" id="seeAll">عرض الكل</button></div><div id="latestList" class="list"></div></div>
+  <div class="notice" id="localNotice">تنبيه: هذه النسخة تحفظ البيانات على هذا الجهاز والمتصفح فقط. لا توجد مزامنة سحابية بين الأجهزة حالياً. استخدم النسخ الاحتياطي لحفظ بياناتك.</div>
+ </section>
+
+ <section class="page" id="customers">
+  <div class="grid2">
+   <div class="panel"><h3 id="addCustomerTitle">إضافة عميل جديد</h3>
+    <form id="customerForm"><label id="nameLabel">اسم العميل</label><input id="customerName" required maxlength="80" placeholder="اسم العميل">
+     <label id="phoneLabel">رقم الهاتف</label><input id="customerPhone" maxlength="30" placeholder="+90...">
+     <label id="noteLabel">ملاحظات</label><input id="customerNote" maxlength="120" placeholder="ملاحظات اختيارية">
+     <button class="btn dark" type="submit" id="addCustomerBtn">إضافة العميل</button>
+    </form>
+   </div>
+   <div class="panel"><div class="row"><h3 id="customersTitle">قائمة العملاء</h3><input class="search" id="customerSearch" placeholder="بحث عن عميل"></div><div id="customerList" class="list"></div></div>
+  </div>
+ </section>
+
+ <section class="page" id="transactions">
+  <div class="grid2">
+   <div class="panel"><h3 id="addTransactionTitle">تسجيل حركة مالية</h3>
+    <form id="transactionForm">
+     <label id="customerLabel">العميل</label><select class="form" id="transactionCustomer" required></select>
+     <label id="typeLabel">نوع الحركة</label><select class="form" id="transactionType">
+      <option value="debt" id="optDebt">دين / بيع آجل</option><option value="payment" id="optPayment">دفعة مستلمة</option>
+     </select>
+     <label id="amountLabel">المبلغ</label><input id="transactionAmount" type="number" min="0.01" step="0.01" required placeholder="0.00">
+     <label id="descLabel">البيان</label><input id="transactionDesc" maxlength="120" placeholder="تفاصيل الحركة">
+     <button class="btn dark" type="submit" id="saveTransaction">حفظ الحركة</button>
+    </form>
+   </div>
+   <div class="panel"><div class="row"><h3 id="transactionsTitle">سجل الحركات</h3><select class="search" id="transactionFilter"><option value="all" id="allOption">كل الحركات</option><option value="debt" id="debtOption">الديون</option><option value="payment" id="paymentOption">الدفعات</option></select></div><div id="transactionList" class="list"></div></div>
+  </div>
+ </section>
+
+ <section class="page" id="reports">
+  <div class="panel"><h3 id="reportTitle">التقارير والنسخ الاحتياطي</h3><p id="reportDesc">يمكنك طباعة ملخص الحسابات أو تنزيل نسخة احتياطية من بياناتك.</p>
+   <div class="row"><button class="btn dark" onclick="window.print()" id="printBtn">طباعة / حفظ PDF</button><button class="btn" onclick="exportBackup()" id="exportBtn">تنزيل نسخة احتياطية</button><label class="btn light" for="importFile" id="importLabel">استعادة نسخة احتياطية</label><input type="file" id="importFile" accept=".json,application/json" hidden></div>
+  </div>
+  <div class="panel"><h3 id="summaryTitle">ملخص الحسابات</h3><div id="reportSummary"></div></div>
+  <div class="notice" id="backupNotice">احتفظ بملف النسخة الاحتياطية في مكان آمن. استعادة نسخة قد تستبدل البيانات الموجودة حالياً.</div>
+ </section>
+
+ <section class="page" id="download">
+  <div class="panel" style="text-align:center;padding:28px">
+   <div style="font-size:48px;color:#d8b66d">ع</div><h2 style="color:#142b49">AL-AIDAN Android</h2>
+   <p id="apkDesc">تطبيق العيدان للأندرويد — سيظهر رابط التنزيل عند إضافة ملف APK الحقيقي إلى مجلد الموقع.</p>
+   <button class="btn dark" disabled style="opacity:.55;cursor:not-allowed" id="apkButton">APK غير متوفر حالياً</button>
+   <p class="notice" style="text-align:right;margin-top:18px" id="apkNotice">مهم: لا يمكن تنزيل APK من ملف HTML وحده. يجب بناء تطبيق Android وتوقيعه، ثم وضع الملف باسم AL-AIDAN.apk في نفس مجلد الموقع وإضافة رابط التنزيل.</p>
+  </div>
+ </section>
+</main>
+<footer>© 2026 AL-AIDAN — العيدان</footer>
+
+<script>
+const KEY='al_aidan_ledger_v1';
+let data={customers:[],transactions:[]};
+try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved&&Array.isArray(saved.customers)&&Array.isArray(saved.transactions))data=saved}catch(e){}
+const $=id=>document.getElementById(id);
+const money=n=>Number(n||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.page===id))}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function customerName(id){return data.customers.find(c=>c.id===id)?.name||'—'}
+function totals(){let debt=0,paid=0;data.transactions.forEach(t=>{if(t.type==='debt')debt+=t.amount;else paid+=t.amount});return{debt,paid,balance:debt-paid}}
+function render(){
+ const t=totals();$('customerCount').textContent=data.customers.length;$('debtTotal').textContent=money(t.debt);$('paidTotal').textContent=money(t.paid);$('balanceTotal').textContent=money(t.balance);
+ const q=$('customerSearch').value.toLowerCase();
+ $('customerList').innerHTML=data.customers.filter(c=>(c.name+' '+c.phone).toLowerCase().includes(q)).map(c=>`<div class="item"><div><b>${esc(c.name)}</b><small>${esc(c.phone||'')} ${c.note?'• '+esc(c.note):''}</small></div><button class="btn danger" onclick="deleteCustomer('${c.id}')">حذف</button></div>`).join('')||'<div class="empty">لا يوجد عملاء بعد</div>';
+ $('transactionCustomer').innerHTML=data.customers.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')||'<option value="">أضف عميلاً أولاً</option>';
+ const filter=$('transactionFilter').value;
+ const arr=data.transactions.filter(x=>filter==='all'||x.type===filter).slice().reverse();
+ $('transactionList').innerHTML=arr.map(x=>`<div class="item"><div><b>${esc(customerName(x.customerId))}</b><small>${x.type==='debt'?'دين / بيع آجل':'دفعة مستلمة'} • ${esc(x.desc||'')} • ${new Date(x.date).toLocaleDateString()}</small></div><span class="amount ${x.type==='debt'?'negative':'positive'}">${x.type==='debt'?'+':'−'} ${money(x.amount)}</span></div>`).join('')||'<div class="empty">لا توجد حركات مالية</div>';
+ $('latestList').innerHTML=data.transactions.slice().reverse().slice(0,5).map(x=>`<div class="item"><div><b>${esc(customerName(x.customerId))}</b><small>${x.type==='debt'?'دين':'دفعة'} • ${new Date(x.date).toLocaleDateString()}</small></div><span class="amount">${money(x.amount)}</span></div>`).join('')||'<div class="empty">لا توجد حركات حتى الآن</div>';
+ $('reportSummary').innerHTML=`<p>عدد العملاء: <b>${data.customers.length}</b></p><p>إجمالي الديون: <b>${money(t.debt)}</b></p><p>إجمالي الدفعات: <b>${money(t.paid)}</b></p><p>الرصيد المتبقي: <b>${money(t.balance)}</b></p>`;
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('customerForm').addEventListener('submit',e=>{e.preventDefault();let name=$('customerName').value.trim();if(!name)return;data.customers.push({id:Date.now().toString(),name,phone:$('customerPhone').value.trim(),note:$('customerNote').value.trim()});e.target.reset();save()});
+$('transactionForm').addEventListener('submit',e=>{e.preventDefault();let customerId=$('transactionCustomer').value,amount=Number($('transactionAmount').value);if(!customerId||!Number.isFinite(amount)||amount<=0){alert('اختر عميلاً وأدخل مبلغاً صحيحاً');return}data.transactions.push({id:Date.now().toString(),customerId,type:$('transactionType').value,amount,desc:$('transactionDesc').value.trim(),date:new Date().toISOString()});e.target.reset();save()});
+function deleteCustomer(id){if(!confirm('هل تريد حذف العميل؟'))return;if(data.transactions.some(t=>t.customerId===id)){alert('لا يمكن حذف عميل لديه حركات مالية.');return}data.customers=data.customers.filter(c=>c.id!==id);save()}
+$('customerSearch').addEventListener('input',render);$('transactionFilter').addEventListener('change',render);
+function exportBackup(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='AL-AIDAN-backup.json';a.click();URL.revokeObjectURL(a.href)}
+$('importFile').addEventListener('change',async e=>{let f=e.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text());if(!Array.isArray(d.customers)||!Array.isArray(d.transactions))throw 0;if(!confirm('استعادة النسخة ستستبدل البيانات الحالية. متابعة؟'))return;data=d;save();alert('تمت استعادة النسخة')}catch(err){alert('ملف النسخة الاحتياطية غير صالح')}e.target.value=''});
+const dict={
+ar:{dir:'rtl',brand:'دفتر العيدان للحسابات',title:'دفتر العيدان',desc:'نظام بسيط لإدارة العملاء والديون والدفعات والمصروفات',tabs:['الرئيسية','العملاء','الحركات المالية','التقارير والنسخ الاحتياطي','تحميل التطبيق'],stats:['عدد العملاء','إجمالي الديون','إجمالي المقبوضات','الرصيد المتبقي'],latest:'آخر الحركات',all:'عرض الكل',notice:'تنبيه: هذه النسخة تحفظ البيانات على هذا الجهاز والمتصفح فقط. لا توجد مزامنة سحابية بين الأجهزة حالياً. استخدم النسخ الاحتياطي لحفظ بياناتك.',addC:'إضافة عميل جديد',name:'اسم العميل',phone:'رقم الهاتف',note:'ملاحظات',add:'إضافة العميل',customers:'قائمة العملاء',search:'بحث عن عميل',addT:'تسجيل حركة مالية',customer:'العميل',type:'نوع الحركة',debt:'دين / بيع آجل',payment:'دفعة مستلمة',amount:'المبلغ',desc:'البيان',save:'حفظ الحركة',transactions:'سجل الحركات',allTx:'كل الحركات',debts:'الديون',payments:'الدفعات',reports:'التقارير والنسخ الاحتياطي',reportDesc:'يمكنك طباعة ملخص الحسابات أو تنزيل نسخة احتياطية من بياناتك.',print:'طباعة / حفظ PDF',export:'تنزيل نسخة احتياطية',import:'استعادة نسخة احتياطية',summary:'ملخص الحسابات',backup:'احتفظ بملف النسخة الاحتياطية في مكان آمن. استعادة نسخة قد تستبدل البيانات الموجودة حالياً.',apk:'تطبيق العيدان للأندرويد — سيظهر رابط التنزيل عند إضافة ملف APK الحقيقي إلى مجلد الموقع.',apkBtn:'APK غير متوفر حالياً',apkNote:'مهم: لا يمكن تنزيل APK من ملف HTML وحده. يجب بناء تطبيق Android وتوقيعه، ثم وضع الملف باسم AL-AIDAN.apk في نفس مجلد الموقع وإضافة رابط التنزيل.'},
+en:{dir:'ltr',brand:'AL-AIDAN Accounting Ledger',title:'AL-AIDAN Ledger',desc:'A simple system to manage customers, debts and payments',tabs:['Dashboard','Customers','Transactions','Reports & Backup','Download App'],stats:['Customers','Total Debts','Total Payments','Remaining Balance'],latest:'Latest Transactions',all:'View All',notice:'This version stores data only in this browser on this device. Cloud sync is not available. Use backup to keep your records.',addC:'Add New Customer',name:'Customer Name',phone:'Phone Number',note:'Notes',add:'Add Customer',customers:'Customer List',search:'Search customers',addT:'Record Transaction',customer:'Customer',type:'Transaction Type',debt:'Debt / Credit Sale',payment:'Payment Received',amount:'Amount',desc:'Description',save:'Save Transaction',transactions:'Transaction History',allTx:'All Transactions',debts:'Debts',payments:'Payments',reports:'Reports & Backup',reportDesc:'Print an account summary or download a backup of your data.',print:'Print / Save PDF',export:'Download Backup',import:'Restore Backup',summary:'Account Summary',backup:'Keep your backup file in a safe place. Restoring may replace current data.',apk:'The Android download will be enabled after the real APK file is added to the website folder.',apkBtn:'APK Not Available Yet',apkNote:'An HTML file alone is not an APK. Build and sign the Android app, then place AL-AIDAN.apk in the website folder and add its download link.'},
+tr:{dir:'ltr',brand:'AL-AIDAN Hesap Defteri',title:'AL-AIDAN Hesap Defteri',desc:'Müşterileri, borçları ve ödemeleri yönetmek için basit sistem',tabs:['Ana Sayfa','Müşteriler','İşlemler','Raporlar ve Yedekleme','Uygulamayı İndir'],stats:['Müşteri Sayısı','Toplam Borç','Toplam Ödeme','Kalan Bakiye'],latest:'Son İşlemler',all:'Tümünü Gör',notice:'Bu sürüm verileri yalnızca bu cihazdaki tarayıcıda saklar. Bulut senkronizasyonu yoktur. Yedekleme kullanın.',addC:'Yeni Müşteri Ekle',name:'Müşteri Adı',phone:'Telefon',note:'Notlar',add:'Müşteri Ekle',customers:'Müşteri Listesi',search:'Müşteri ara',addT:'İşlem Kaydet',customer:'Müşteri',type:'İşlem Türü',debt:'Borç / Veresiye',payment:'Ödeme Alındı',amount:'Tutar',desc:'Açıklama',save:'İşlemi Kaydet',transactions:'İşlem Geçmişi',allTx:'Tüm İşlemler',debts:'Borçlar',payments:'Ödemeler',reports:'Raporlar ve Yedekleme',reportDesc:'Hesap özetini yazdırın veya verilerinizin yedeğini indirin.',print:'Yazdır / PDF Kaydet',export:'Yedeği İndir',import:'Yedeği Geri Yükle',summary:'Hesap Özeti',backup:'Yedek dosyanızı güvenli bir yerde saklayın. Geri yükleme mevcut verileri değiştirebilir.',apk:'Gerçek APK dosyası site klasörüne eklendiğinde Android indirme bağlantısı etkinleştirilecektir.',apkBtn:'APK Henüz Hazır Değil',apkNote:'Tek başına HTML dosyası APK değildir. Android uygulamasını oluşturup imzalayın, AL-AIDAN.apk dosyasını site klasörüne koyun.'}
+};
+function setLanguage(l){let d=dict[l];document.documentElement.lang=l;document.documentElement.dir=d.dir;$('brandSub').textContent=d.brand;$('heroTitle').textContent=d.title;$('heroDesc').textContent=d.desc;let ids=['tabDashboard','tabCustomers','tabTransactions','tabReports','tabDownload'];ids.forEach((id,i)=>$(id).textContent=d.tabs[i]);['sCustomers','sDebt','sPaid','sBalance'].forEach((id,i)=>$(id).textContent=d.stats[i]);$('latestTitle').textContent=d.latest;$('seeAll').textContent=d.all;$('localNotice').textContent=d.notice;$('addCustomerTitle').textContent=d.addC;$('nameLabel').textContent=d.name;$('phoneLabel').textContent=d.phone;$('noteLabel').textContent=d.note;$('addCustomerBtn').textContent=d.add;$('customersTitle').textContent=d.customers;$('customerSearch').placeholder=d.search;$('addTransactionTitle').textContent=d.addT;$('customerLabel').textContent=d.customer;$('typeLabel').textContent=d.type;$('optDebt').textContent=d.debt;$('optPayment').textContent=d.payment;$('amountLabel').textContent=d.amount;$('descLabel').textContent=d.desc;$('saveTransaction').textContent=d.save;$('transactionsTitle').textContent=d.transactions;$('allOption').textContent=d.allTx;$('debtOption').textContent=d.debts;$('paymentOption').textContent=d.payments;$('reportTitle').textContent=d.reports;$('reportDesc').textContent=d.reportDesc;$('printBtn').textContent=d.print;$('exportBtn').textContent=d.export;$('importLabel').textContent=d.import;$('summaryTitle').textContent=d.summary;$('backupNotice').textContent=d.backup;$('apkDesc').textContent=d.apk;$('apkButton').textContent=d.apkBtn;$('apkNotice').textContent=d.apkNote}
+$('language').addEventListener('change',e=>setLanguage(e.target.value));
+render();
+</script>
+</body>
+</html>
